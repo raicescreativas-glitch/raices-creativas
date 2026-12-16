@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latidos de la Amazonía | Territorios vivos | Raíces Creativas</title>
-<meta name="description" content="Una ilustración de Raíces Creativas inspirada en la región Amazónica de Colombia.">
+<title>Latidos de la Amazonía | Colección Territorios vivos | Raíces Creativas</title>
+<meta name="description" content="Latidos de la Amazonía. Una ilustración de Raíces Creativas inspirada en la región Amazónica de Colombia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Young+Serif&display=swap" rel="stylesheet">
@@ -123,6 +123,14 @@ mark{background:linear-gradient(transparent 58%,rgba(249,185,23,.7) 58%);color:i
  .js .rv{opacity:1;transform:none}.js .print.rv{transform:rotate(-1.2deg)}
  .zone{fill:var(--jungle);stroke:#2f5528}.pin{opacity:1}.maptxt{opacity:1}.squig path{stroke-dashoffset:0}.fl,.ripples{display:none}
 }
+
+/* tarjetas enlazadas */
+.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1.5rem;width:calc(100% + 3rem);margin:0 -1.5rem;padding:1rem 1.5rem 2rem;-webkit-overflow-scrolling:touch}
+.card{flex:0 0 66%;max-width:320px;aspect-ratio:auto;scroll-snap-align:center;display:block;text-decoration:none;color:var(--ink);padding:.8rem .8rem .6rem;text-align:center}
+.card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(34,37,106,.3)}
+.card .cap{display:block;padding-top:.7rem;font-family:var(--display);font-size:1.15rem;line-height:1.2;font-weight:400}
+.card .cap small{display:block;font-family:var(--serif);font-style:italic;font-size:.88rem;opacity:.75;margin-top:.15rem}
+@media (min-width:900px){.cards{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;width:min(100%,960px);margin:0;padding:0 0 1rem}.card{max-width:none}}
 </style>
 </head>
 <body>
@@ -161,10 +169,7 @@ mark{background:linear-gradient(transparent 58%,rgba(249,185,23,.7) 58%);color:i
       <p class="body">El <mark>delfín rosado</mark>, símbolo emblemático de sus ríos, emerge entre las aguas rodeado de exuberante vegetación, aves y una <mark>flor de loto gigante</mark>. La vivienda construida sobre pilotes evoca las formas de vida adaptadas a este entorno. Una composición que busca transmitir la belleza, biodiversidad y conexión con la naturaleza que caracterizan al Amazonas.</p>
     </div>
     <ul class="chips">
-      <li class="rv" style="--c:var(--sun);--t:var(--ink);--r:-3deg;--d:.05s">Delfín rosado</li>
-      <li class="rv" style="--c:var(--jungle);--t:#fff8e6;--r:2deg;--d:.15s">Selva y río</li>
-      <li class="rv" style="--c:var(--red);--t:#fff8e6;--r:-2deg;--d:.25s">Flor de loto gigante</li>
-      <li class="rv" style="--c:var(--river);--t:#fff8e6;--r:3deg;--d:.35s">Casa sobre pilotes</li>
+      <li class="rv" style="--c:var(--sun);--t:var(--ink);--r:-3deg;--d:0.05s">Delfín rosado</li><li class="rv" style="--c:var(--jungle);--t:#fff8e6;--r:2deg;--d:0.15s">Selva y río</li><li class="rv" style="--c:var(--red);--t:#fff8e6;--r:-2deg;--d:0.25s">Flor de loto gigante</li><li class="rv" style="--c:var(--river);--t:#fff8e6;--r:3deg;--d:0.35s">Casa sobre pilotes</li>
     </ul>
   </div>
 </section>
@@ -188,18 +193,17 @@ mark{background:linear-gradient(transparent 58%,rgba(249,185,23,.7) 58%);color:i
       </g>
     </svg>
   </div>
-  <p class="maptxt">Región Amazónica<small>Sur de Colombia: Amazonas, Caquetá, Putumayo, Guaviare, Vaupés y Guainía</small></p>
+  <p class="maptxt">Región Amazónica<small>Colombia: Amazonas, Caquetá, Putumayo, Guaviare, Vaupés y Guainía</small></p>
 </section>
 
 <section class="more">
   <h2 class="rv">¿Ya viste estas ilustraciones?</h2>
-  <p class="lead rv" style="--d:.1s">Cada postal de Territorios vivos esconde otro rincón de Colombia. Pronto podrás descubrirlas aquí.</p>
-  <!-- Cuando exista cada página, cambia el <div class="card"> por <a class="card" href="../NOMBRE-CARPETA/"> y el texto "Muy pronto" por el nombre de la ilustración. -->
+  <p class="lead rv" style="--d:.1s">Cada postal esconde otro rincón de Colombia. Toca una para descubrirla.</p>
   <div class="cards">
-    <div class="card rv" style="--r:-2deg;--d:.1s"><div class="in-card"><b>?</b><span>Muy pronto</span><small>Otro territorio vivo</small></div></div>
-    <div class="card rv" style="--r:1.5deg;--d:.25s"><div class="in-card"><b>?</b><span>Muy pronto</span><small>Otro territorio vivo</small></div></div>
-    <div class="card rv" style="--r:-1deg;--d:.4s"><div class="in-card"><b>?</b><span>Muy pronto</span><small>Otro territorio vivo</small></div></div>
-  </div>
+    <a class="card" style="--r:-2deg" href="../caribe/"><img src="../assets/thumbs/caribe.jpg" alt="Un acordeón y un tambor sobre una playa del Caribe colombiano, con palmeras, una barca de colores, el mar turquesa y una iglesia colonial al fondo." loading="lazy" width="480" height="672"><strong class="cap">Ritmos junto al mar<small>Región Caribe</small></strong></a>
+    <a class="card" style="--r:1.5deg" href="../pacifico/"><img src="../assets/thumbs/pacifico.jpg" alt="Una mujer baila con una falda de volantes amarillos, azules y rojos, mientras músicos tocan marimba y tambor frente a una casa y un río al atardecer." loading="lazy" width="480" height="672"><strong class="cap">Voces del Pacífico<small>Región Pacífica</small></strong></a>
+    <a class="card" style="--r:-1deg" href="../andina/"><img src="../assets/thumbs/andina.jpg" alt="Un joven campesino con sombrero carga una silleta llena de flores en un pueblo de montaña con balcones azules, banderines y una iglesia." loading="lazy" width="480" height="672"><strong class="cap">Alegría entre montañas<small>Región Andina</small></strong></a>
+    </div>
   <div class="weave" aria-hidden="true"></div>
   <img src="../assets/logo.png" alt="Raíces Creativas" width="120">
   <footer>Conectamos las raíces culturales de Colombia con nuevas formas de expresión.</footer>
