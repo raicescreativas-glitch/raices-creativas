@@ -10,13 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f0dfbd;--card:#fbf4e3;--ink:#22256a;--sun:#f9b917;--red:#ee232a;--jungle:#4a7a3d;--river:#3b8fa6;--land:#e6d3a8;--land-line:#b99a63;
---serif:'Lora',Georgia,serif;--display:'Young Serif',Georgia,serif}
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .01' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .38 0 0 0 0 .12 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23s)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .6' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .15 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23f)'/%3E%3C/svg%3E");--serif:'Lora',Georgia,serif;--display:'Young Serif',Georgia,serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background-color:var(--paper);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-color:var(--ink);font-family:var(--serif);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-section{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4.5rem 1.5rem;text-align:center;overflow:hidden}
+body{background-color:#f1dcae;background-image:var(--grain);color:var(--ink);font-family:var(--serif);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+section{position:relative;min-height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3.2rem 1.5rem;text-align:center;overflow:hidden}
+.hero{min-height:86svh;padding-bottom:5rem;background:radial-gradient(ellipse at 50% 35%,#fbe6a0aa,transparent 70%)}
+.s-print{background:radial-gradient(circle at 92% 12%,#a9d4e2bb,transparent 42%),radial-gradient(circle at 5% 88%,#9fc47f99,transparent 45%),radial-gradient(circle at 70% 70%,#f3a98a55,transparent 40%)}
+.s-story{padding-top:1.5rem;padding-bottom:4.5rem;background:radial-gradient(circle at 10% 15%,#f3b09366,transparent 42%),radial-gradient(circle at 95% 55%,#9fc47f88,transparent 45%),linear-gradient(transparent 80%,#f1dcae)}
 
 /* cinta tejida */
 .weave{height:18px;background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M0 15L9 3l9 12 9-12 9 12' fill='none' stroke='%23f9b917' stroke-width='3'/%3E%3Ccircle cx='9' cy='15' r='2' fill='%23ee232a'/%3E%3Ccircle cx='27' cy='15' r='2' fill='%23ee232a'/%3E%3C/svg%3E");background-size:36px 18px;animation:slide 6s linear infinite}
@@ -52,27 +53,34 @@ section{position:relative;min-height:100svh;display:flex;flex-direction:column;a
 .ripples i{position:absolute;width:min(70vw,420px);aspect-ratio:1;border:3px solid var(--river);border-radius:50%;opacity:0;animation:ripple 5s ease-out infinite}
 .ripples i:nth-child(2){animation-delay:1.7s}.ripples i:nth-child(3){animation-delay:3.4s}
 @keyframes ripple{0%{transform:scale(.6);opacity:.45}100%{transform:scale(2.4);opacity:0}}
-.title{position:relative;z-index:1;margin-top:2.4rem;font-family:var(--display);font-size:clamp(2rem,7vw,3.2rem);line-height:1.12}
+.title{position:relative;z-index:1;margin-top:1.8rem;font-family:var(--display);font-size:clamp(2rem,7vw,3.2rem);line-height:1.12}
 .squig{display:block;width:min(70vw,260px);height:16px;margin:.5rem auto 0;color:var(--red)}
 .squig path{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1.4s ease .5s}
 .in .squig path,.squig.in path{stroke-dashoffset:0}
 .sub{position:relative;z-index:1;margin-top:.7rem;display:inline-block;background:var(--sun);color:var(--ink);padding:.25rem 1.1rem;border-radius:999px;font-size:1rem;font-weight:500;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg)}
 
 /* 3. Historia */
-.story{max-width:36rem}
-.leaf{width:50px;height:50px;margin-bottom:1.4rem;color:var(--jungle);animation:sway 3.5s ease-in-out infinite;transform-origin:50% 100%}
+.story{max-width:40rem;width:100%}
+.panel{position:relative;background:var(--card);padding:2.4rem 1.5rem 2rem;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);text-align:left;rotate:.5deg}
+.panel::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(34,37,106,.3);pointer-events:none}
+.panel::after{content:"";position:absolute;top:-15px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(249,185,23,.8);rotate:-3deg;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.leaf{display:block;width:46px;height:46px;margin:0 auto 1rem;color:var(--jungle);animation:sway 3.5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes sway{50%{transform:rotate(10deg)}}
-.story p{font-size:clamp(1.08rem,2.9vw,1.25rem);text-align:left;hyphens:auto}
-.story p::first-letter{font-family:var(--display);font-size:3.6em;float:left;line-height:.8;padding:.08em .12em 0 0;color:var(--red)}
+.lead{position:relative;font-family:var(--display);font-size:clamp(1.3rem,4.6vw,1.8rem);line-height:1.35;margin-bottom:1.2rem;text-align:center}
+.body{position:relative;font-size:clamp(1.05rem,2.9vw,1.2rem);hyphens:auto}
+mark{background:linear-gradient(transparent 58%,rgba(249,185,23,.7) 58%);color:inherit;padding:0 .1em}
+.lead mark{background:linear-gradient(transparent 58%,rgba(59,143,166,.45) 58%)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:2rem}
+.chips li{padding:.35rem 1.05rem;border:2px solid var(--ink);border-radius:999px;font-weight:500;font-size:.98rem;background:var(--c);color:var(--t);rotate:var(--r);box-shadow:2px 3px 0 var(--ink)}
 
 /* olas */
-.waves{height:70px;overflow:hidden;position:relative;margin-top:-1px}
+.waves{height:70px;overflow:hidden;position:relative;margin-top:-1px;background-color:#f1dcae;background-image:var(--grain)}
 .waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:wave 9s linear infinite}
 .waves svg+svg{opacity:.5;animation-duration:14s;animation-direction:reverse;bottom:6px}
 @keyframes wave{to{transform:translateX(-50%)}}
 
 /* 4. Mapa */
-.mapsec{background:linear-gradient(var(--river),#2f7387 70%);color:#fdf6e3}
+.mapsec{background:var(--grain),linear-gradient(var(--river),#2f7387 70%);color:#fdf6e3}
 .mapsec::before{content:"";position:absolute;inset:0;background:inherit;opacity:0}
 .map-wrap{width:min(76vw,370px);filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
 .map-wrap svg{width:100%;height:auto;display:block;overflow:visible}
@@ -90,7 +98,7 @@ section{position:relative;min-height:100svh;display:flex;flex-direction:column;a
 @keyframes pulse{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.6)}}
 
 /* 5. Más ilustraciones */
-.more{background:var(--ink);color:var(--card);min-height:auto;padding:5rem 1.5rem 3rem}
+.more{background:var(--grain),linear-gradient(var(--ink),#1a1c52);color:var(--card);min-height:auto;padding:5rem 1.5rem 3rem}
 .more h2{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.15}
 .more .lead{margin:.7rem auto 2.4rem;max-width:30rem;font-style:italic;opacity:.85}
 .cards{display:grid;grid-template-columns:1fr;gap:1.8rem;width:min(100%,360px)}
@@ -134,7 +142,7 @@ section{position:relative;min-height:100svh;display:flex;flex-direction:column;a
 </section>
 <div class="weave" aria-hidden="true"></div>
 
-<section>
+<section class="s-print">
   <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
   <figure class="print rv">
     <img src="delfin.jpg" alt="Un delfín rosado salta sobre un río de la selva amazónica, con una flor de loto gigante en primer plano y una casa sobre pilotes al fondo." width="1400" height="1961">
@@ -145,15 +153,25 @@ section{position:relative;min-height:100svh;display:flex;flex-direction:column;a
   <p class="sub rv" style="--d:.3s">Colección Territorios vivos</p>
 </section>
 
-<section>
-  <div class="story rv">
-    <svg class="leaf" aria-hidden="true"><use href="#lf"/></svg>
-    <p>La ilustración representa la riqueza natural de la región Amazónica colombiana, un territorio donde la selva y el agua conviven en un ecosistema lleno de vida. El delfín rosado, símbolo emblemático de sus ríos, emerge entre las aguas rodeado de exuberante vegetación, aves y una flor de loto gigante. La vivienda construida sobre pilotes evoca las formas de vida adaptadas a este entorno. Una composición que busca transmitir la belleza, biodiversidad y conexión con la naturaleza que caracterizan al Amazonas.</p>
+<section class="s-story">
+  <div class="story">
+    <div class="panel rv">
+      <svg class="leaf" aria-hidden="true"><use href="#lf"/></svg>
+      <p class="lead">La ilustración representa la riqueza natural de la región Amazónica colombiana, un territorio donde <mark>la selva y el agua</mark> conviven en un ecosistema lleno de vida.</p>
+      <p class="body">El <mark>delfín rosado</mark>, símbolo emblemático de sus ríos, emerge entre las aguas rodeado de exuberante vegetación, aves y una <mark>flor de loto gigante</mark>. La vivienda construida sobre pilotes evoca las formas de vida adaptadas a este entorno. Una composición que busca transmitir la belleza, biodiversidad y conexión con la naturaleza que caracterizan al Amazonas.</p>
+    </div>
+    <ul class="chips">
+      <li class="rv" style="--c:var(--sun);--t:var(--ink);--r:-3deg;--d:.05s">Delfín rosado</li>
+      <li class="rv" style="--c:var(--jungle);--t:#fff8e6;--r:2deg;--d:.15s">Selva y río</li>
+      <li class="rv" style="--c:var(--red);--t:#fff8e6;--r:-2deg;--d:.25s">Flor de loto gigante</li>
+      <li class="rv" style="--c:var(--river);--t:#fff8e6;--r:3deg;--d:.35s">Casa sobre pilotes</li>
+    </ul>
   </div>
 </section>
 
-<div class="waves" style="background:var(--river)" aria-hidden="true">
-  <svg viewBox="0 0 2400 70" preserveAspectRatio="none"><path fill="#f0dfbd" d="M0 0H2400V35Q2325 5 2250 35T2100 35T1950 35T1800 35T1650 35T1500 35T1350 35T1200 35T1050 35T900 35T750 35T600 35T450 35T300 35T150 35T0 35Z" transform="translate(0 0)"/></svg>
+<div class="waves" aria-hidden="true">
+  <svg viewBox="0 0 2400 70" preserveAspectRatio="none"><path fill="#3b8fa6" d="M0 40Q75 10 150 40T300 40T450 40T600 40T750 40T900 40T1050 40T1200 40T1350 40T1500 40T1650 40T1800 40T1950 40T2100 40T2250 40T2400 40V70H0Z"/></svg>
+  <svg viewBox="0 0 2400 70" preserveAspectRatio="none"><path fill="#3b8fa6" d="M0 30Q75 0 150 30T300 30T450 30T600 30T750 30T900 30T1050 30T1200 30T1350 30T1500 30T1650 30T1800 30T1950 30T2100 30T2250 30T2400 30V70H0Z"/></svg>
 </div>
 
 <section class="mapsec" id="mapa">
